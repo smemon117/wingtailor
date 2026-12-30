@@ -58,7 +58,7 @@ export const MISSIONS = {
     start: { mass: 6, speed: 17, stall: 10.5, span: 2400, root: 340, tip: 260 },
   },
   racing: {
-    name: 'Racing', aim: 'Least drag at high speed and in 3 g turns',
+    name: 'Racing', aim: 'Least drag at high speed and in 3 g turns',
     at: [{ v: 1, n: 1, w: 0.45 }, { v: 1.15, n: 1, w: 0.25 }, { v: 1, n: 3, w: 0.3 }], lift: 0,
     start: { mass: 1.5, speed: 30, stall: 14, span: 1000, root: 180, tip: 110 },
   },

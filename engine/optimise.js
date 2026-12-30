@@ -26,7 +26,7 @@ export function cost(r, P, start) {
  * Yields {steps, now, best} after each step and null in between, so that the caller can stop it.
  * `now` is the shape of the search, `best` the best one so far by the large network.
  */
-export function* optimise(small, large, start, P, maxSteps = 70) {
+export function* optimise(small, large, start, P, maxSteps = 45) {
   const memory = {};
   const evaluate = (x) => { const r = analyse(small, [...x, start[17]], P, memory); return cost(r, P, start); };
   const judge = (k) => { const r = analyse(large, k, P); return { r, f: cost(r, P, start) }; };
@@ -37,6 +37,7 @@ export function* optimise(small, large, start, P, maxSteps = 70) {
     for (let i = 0; i < N; i++) { const y = [...x]; y[i] += STEP; out.push((evaluate(y) - f) / STEP); yield null; }
     return out;
   };
+  yield { step: 0, now: best.r, best: best.r, f: best.f };
   for (let step = 1; step <= maxSteps; step++) {
     g ??= yield* gradient();
     H ??= Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => (i === j ? 0.004 : 0)));

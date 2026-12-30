@@ -13,6 +13,10 @@ It covers the wing only. For a whole aircraft, see [MissionFoil Studio](https://
 3. **The sections.** [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) by Peter Sharpe, a neural network trained on XFOIL, runs in JavaScript.
 4. **The search.** BFGS on 17 Kulfan shape numbers, from the three best starting sections. The `medium` network steers, and the `large` one judges each step and picks the winner. This guards against shapes that only exploit an error of one network.
 
+## On screen
+
+Describe the aircraft in a sentence. The air in the main view is an ideal-flow panel solution (`flow.js`), solved again for each shape. It is a picture and does not feed the results. During a search, three starting points race while the leader morphs in the air. Afterwards you can scrub through every better shape. Black is the existing section, orange is the tailored one, blue is air.
+
 ## Checks
 
 | Check | Result |
@@ -20,6 +24,7 @@ It covers the wing only. For a whole aircraft, see [MissionFoil Studio](https://
 | JavaScript engine against NeuralFoil 0.4.10 in Python, 150 random cases | Largest difference 0.0008 in CL, 0.13 % in CD |
 | Engine against MissionFoil's XFOIL library, 3,588 points from -2 to 8 degrees | Median difference 0.016 in CL, 1.5 % in CD |
 | Induced drag against the elliptic ideal, taper 0.4 | 1.4 % above it, as theory expects |
+| Lift of the ideal-flow picture, NACA 0012 at 6 degrees | Within 2 % of theory |
 | Tailored shapes against NeuralFoil `xlarge`, which the search never uses | Section drag changes agree, mostly within about 1 percentage point |
 
 ```
