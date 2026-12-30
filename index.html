@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WingTailor: an aerofoil shaped for your mission</title>
+<meta name="description" content="Enter your mission, weight, speed and wing size. WingTailor compares 118 aerofoils on your wing, then reshapes the best one to suit. Free, in your browser.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#result">Skip to the result</a>
+<header>
+  <a class="logo" href="./"><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1.500 9C1.500 3.500 8 1.500 14 2c7 .6 13 4 18.500 7.500C25 10.800 17 11.500 10 11.500 5 11.500 1.500 10.800 1.500 9z"/></svg>WingTailor</a>
+  <nav><a href="#how">How it works</a><a href="https://github.com/smemon117/wingtailor">Source code</a></nav>
+</header>
+
+<main>
+  <form id="needs" aria-label="Your needs" autocomplete="off">
+    <h2>Your needs</h2>
+    <fieldset class="missions"><legend>Mission</legend><div id="missions"></div><p id="aim"></p></fieldset>
+    <fieldset><legend>Flight</legend><div class="fields" data-group="flight"></div></fieldset>
+    <fieldset><legend>Wing</legend><div class="fields" data-group="wing"></div><div id="plan"></div></fieldset>
+    <fieldset><legend>Building</legend><div class="fields" data-group="build"></div>
+      <label class="field wide"><span>Surface finish</span><select name="finish"></select></label></fieldset>
+    <button type="button" class="link" id="reset">Reset to this mission's starting values</button>
+  </form>
+
+  <div id="work">
+    <section id="result" aria-labelledby="headline">
+      <div class="say"><h1 id="headline" aria-live="polite">Loading the engine</h1><p id="sub">About 1 MB, once.</p></div>
+      <figure id="rib"><svg id="ribSvg" role="img" aria-label="Aerofoil outline"></svg></figure>
+      <div id="act"><button id="go" class="cta" disabled>Tailor an aerofoil</button><button id="save" class="ghost" disabled>Download .dat</button><p id="note" role="status"></p></div>
+      <div class="scroll"><table id="figures"></table></div>
+    </section>
+
+    <section aria-labelledby="chartsH">
+      <h2 id="chartsH">On your wing</h2>
+      <div class="charts">
+        <figure><figcaption><b>Wing drag against speed</b><span>N, level flight</span></figcaption><div id="c1" class="chart"></div></figure>
+        <figure><figcaption><b>Section lift against drag</b><span id="c2s">Cl over Cd</span></figcaption><div id="c2" class="chart"></div></figure>
+        <figure><figcaption><b>Where the wing stalls first</b><span>Section Cl at the stall, middle to tip</span></figcaption><div id="c3" class="chart"></div></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="listH">
+      <div class="bar"><h2 id="listH">Existing aerofoils, best first</h2><span id="count"></span></div>
+      <div class="add">
+        <label>Add NACA <input id="naca" inputmode="numeric" maxlength="4" placeholder="4412" aria-label="NACA four digits"></label><button type="button" id="addNaca" class="ghost">Add</button>
+        <label class="ghost file">Open a .dat file<input id="file" type="file" accept=".dat,.txt,.csv"></label>
+        <label class="check"><input id="all" type="checkbox"> Show those that miss a need</label>
+        <p id="addNote" role="status"></p>
+      </div>
+      <div class="scroll"><table id="list"><thead><tr><th>Aerofoil</th><th>Shape</th><th>Mission score</th><th>Wing drag</th><th>Lift / drag</th><th>Stall speed</th><th>Thickness</th><th>Needs</th></tr></thead><tbody></tbody></table></div>
+      <button type="button" id="more" class="link" hidden></button>
+    </section>
+
+    <section id="how" aria-labelledby="howH">
+      <h2 id="howH">How it works</h2>
+      <div class="prose">
+        <p><b>1. Your needs become targets.</b> Weight, speed and wing size set the lift each part of the wing must carry. Each mission weighs drag at several speeds, so a shape cannot win at one speed and fail at the next.</p>
+        <p><b>2. Every aerofoil flies on your wing.</b> Lifting-line theory gives the load along the span and the induced drag. <a href="https://github.com/peterdsharpe/NeuralFoil">NeuralFoil</a> by Peter Sharpe, a neural network trained on XFOIL, gives the drag, stall and pitching moment of the sections.</p>
+        <p><b>3. The search reshapes the best ones.</b> It adjusts 17 numbers that describe the outline. A small network steers, and a larger one judges each step and picks the winner.</p>
+        <h3>What to keep in mind</h3>
+        <ul>
+          <li>These are predictions of XFOIL, not wind tunnel results. Stall is the least certain part, and real wings often stall a little earlier. Check the final shape in XFOIL or XFLR5 before you build.</li>
+          <li>It covers the wing only: no fuselage, tail, propeller or battery. Less wing drag means a longer flight, but by a smaller percentage, because the rest of the aircraft has drag too.</li>
+          <li>It suits straight or tapered wings with an aspect ratio of about 5 or more, not strongly swept or very short ones.</li>
+          <li>Good existing aerofoils are hard to beat. If the gain is small, use the existing one.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><p>WingTailor by S M Emon Rashid. For early design only. Aerofoil engine: NeuralFoil, MIT licence.</p></footer>
+<noscript>WingTailor needs JavaScript.</noscript>
+</body>
+</html>
